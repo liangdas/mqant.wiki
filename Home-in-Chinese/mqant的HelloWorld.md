@@ -1,0 +1,80 @@
+#mqant的HelloWorld
+我们采用以后用mqant实现的全平台聊天服务器来讲解,该Demo的web客户端Html代码参考了pomelo
+
+获取 mqantserver：
+
+	git clone https://github.com/liangdas/mqantserver
+
+设置 mqantserver 目录到 GOPATH 后获取相关依赖：
+
+	go get github.com/astaxie/beego
+	go get github.com/gorilla/websocket
+	go get github.com/streadway/amqp
+	go get github.com/liangdas/mqant
+
+编译 mqantserver：
+
+go install server
+如果一切顺利，运行 bin/server 你可以获得以下输出：
+
+	[release] mqant 1.0.0 starting up
+	[debug  ] RPCClient create success type(Gate) id(127.0.0.1:Gate)
+	[debug  ] RPCClient create success type(Login) id(127.0.0.1:Login)
+	[debug  ] RPCClient create success type(Chat) id(127.0.0.1:Chat)
+	[release] This service belongs to [development]
+	[release] RPCServer init success id(127.0.0.1:Gate)
+	[release] RPCServer init success id(127.0.0.1:Login)
+	[release] RPCServer init success id(127.0.0.1:Chat)
+	[release] WS Listen :%!(EXTRA string=0.0.0.0:3653)
+	[release] TCP Listen :%!(EXTRA string=0.0.0.0:3563)
+
+敲击 Ctrl + C 关闭游戏服务器，服务器正常关闭输出：
+
+	[debug  ] RPCServer close success id(127.0.0.1:Chat)
+	[debug  ] RPCServer close success id(127.0.0.1:Login)
+	[debug  ] RPCServer close success id(127.0.0.1:Gate)
+	[debug  ] RPCClient close success type(Gate) id(127.0.0.1:Gate)
+	[debug  ] RPCClient close success type(Login) id(127.0.0.1:Login)
+	[debug  ] RPCClient close success type(Chat) id(127.0.0.1:Chat)
+	[release] mqant closing down (signal: interrupt)
+
+#启动网页版本客户端
+编译 mqantserver：
+
+go install client
+
+如果一切顺利，运行 bin/client
+
+访问地址为：http://127.0.0.1:8080/mqant/index.html
+
+
+#启动python版本客户端
+
+执行src/client/mqtt_chat_client.py即可 需要安装paho.mqtt库,请自行百度
+
+#Demo演示说明
+	1. 启动服务器
+	2. 启动网页客户端	(默认房间名,用户名)
+	4. 登陆成功后就可以聊天了
+
+
+#项目目录结构
+[https://github.com/liangdas/mqantserver](https://github.com/liangdas/mqantserver) 仓库中包含了mqant框架,所用到的第三方库,聊天Demo服务端,聊天代码客户端代码
+
+	bin		
+		|-conf/server.conf			服务端配置文件
+		|-public						web客户端静态文件
+	src
+		|-client
+			|-mqtt_chat_client.py 聊天客户端 Python版本
+			|-webclient.go			聊天客户端网页版本
+		|-github.com                需要执行 go get 命令拉取
+			|-astaxie.beego框架 		webclient.go用到了
+			|-gorilla.websocket		websocket框架
+			|-liangdas.mqant			mqant框架代码
+			|-streadway.amqp			rabbitmq通信框架
+		|-server						聊天服务器Demo
+			|-chat						聊天模块
+			|-conf						系统配置文件
+			|-login					登陆模块
+			|-main.go					服务器启动入口
