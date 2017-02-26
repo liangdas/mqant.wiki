@@ -22,5 +22,12 @@ frontend与backend实际上是相同的,唯一的不同是我们约定frontend�
 ##mqant游戏服务器架构示意图
 ![alt mqant游戏服务器的运行架构](https://github.com/liangdas/mqant/wiki/images/mqant_architecture2.png "mqant游戏服务器的运行架构图")
 
+##模块间通信RPC
+mqant中的RPC被封装为通用接口,底层可以根据需求在切换为如grpc,zerorpc等其他RPC通道,但目前mqant默认使用的远程通信通道是rabbitmq消息队列。
 
+##为什么这样选择?
+选择消息队列而不选择传统的tcp/socket rpc的主要考虑是传统的基于点对点service/client模式的连接比较难于维护和统计,假如服务器存在100个模块和服务器的话进一个进程所需要维护的client连接就>100个(计算可能不太准确(^—^)).
 
+而选择消息队列的话每一个进程对每一个模块只需要维护一条连接即可,同时rabbitmq有完善的监控,报警工具,可以随时监控模块的处理性能和实时性。
+
+另外关于消息队列可能面临消息转发出现瓶颈的问题,mqant是可以按每一个模块单独配置自己的消息队列服务器的,因此在未来可以横向扩展

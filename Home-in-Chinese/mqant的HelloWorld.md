@@ -1,4 +1,3 @@
-#mqant的HelloWorld
 我们采用以后用mqant实现的全平台聊天服务器来讲解,该Demo的web客户端Html代码参考了pomelo
 
 获取 mqantserver：
