@@ -18,7 +18,7 @@ gate网关模块包含的功能虽然多,但在实际开发时并不需要做过
 	}
 	
 	func (gate *Gate) OnInit(app module.App,settings *conf.ModuleSettings) {
-		//注意这里一定要用 gate.Gate 而不是 gate.BaseModule
+		//注意这里一定要用 gate.Gate 而不是 module.BaseModule
 		gate.Gate.OnInit(gate,app,settings)
 		gate.Gate.SetStorageHandler(gate)	//设置持久化处理器
 	}
