@@ -85,7 +85,7 @@ Gate网关模块目前提供一个接口用来控制Session的持久化,但具�
 		Delete(Userid string)(err error)
 		/**
 		获取用户Session信息
-		用户登录以后会调用Query获取最新信息
+		Bind Userid时会调用Query获取最新信息
 		 */
 		Query(Userid string)(settings map[string]interface{},err error)
 		/**
