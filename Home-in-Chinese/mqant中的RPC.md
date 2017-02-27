@@ -1,0 +1,82 @@
+###说明
+mqant RPC本身是一个相对独立的功能,RPC有以下的几个特点:
+
+1. 支持golan chan和rabbitmq两种通信方式,未来还会扩展其他的通信方式
+2. 自动选择通信方式,对开发者完全透明,当被调用模块在同一个进程中时使用golan chan
+
+##在模块中使用RPC
+module.BaseModule中已经集成了RPC,使用方式如下
+
+###服务提供者
+
+	//注册服务函数
+	module.GetServer().RegisterGO(_func string, fn interface{})
+	//注册服务函数
+	module.GetServer().Register(_func string, fn interface{})
+
+> RegisterGO与Register的区别是前者为每一条消息创建一个单独的协程来处理,后者注册的函数共用一个协程来处理所有消息,具体使用哪一种方式可以根据实际情况来定,但Register方式的函数请一定注意不要执行耗时功能,以免引起消息阻塞
+
+###服务调用者
+在模块中调用其他模块
+
+r,err:=module.RpcInvoke(moduleType,handler,参数列表...)
+
+//不需要回复的调用
+err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
+
+>golang支持协程,因此RPC调用摆脱了callback的束缚,虽然RPC是异步调用,但是我们可以按同步调用来编写代码。
+
+###RPC的分类
+
+在mqant中rpc调用可分为两类：
+
+####前端服务(frontend) :
+
+由客户端发起请求,Gate网关模块负责路由和中转,这类请求参数类型相对固定
+
+	func handler(session map[string]interface{},msg map[string]interface{})(result string,err string)
+	
+
+1. session :
+
+	Gate网关服务器中维护的用户信息[详情见]()
+
+2. msg		:
+
+	客户端发送的请求参数,一般是一个json数据
+
+
+
+####后端服务(backend) :
+	
+	后端业务模块间RPC调用,无规范,开发者可以自己定义参数类型
+	
+	
+###RPC性能监控
+mqant封装了RPC接口,同时也为开发者预留出来一些监控接口,通过这些接口可以用来监控,统计RPC的一下几类信息
+
+	1. 超时的请求信息
+	2. 出现异常的请求 (主要是服务端出现未捕获的异常)
+	3. 执行成功的请求信息,包括该请求执行了多长时间
+
+####如何监听
+	1. 实现以下接口
+	type mqrpc.RPCListener interface {
+		OnTimeOut(fn string ,Expired int64)
+		OnError(fn string,params []interface{},err error)
+		/**
+		fn 		方法名
+		params		参数
+		result		执行结果
+		exec_time 	方法执行时间 单位为 Nano 纳秒  1000000纳秒等于1毫秒
+		 */
+		OnComplete(fn string,params []interface{},result *ResultInfo,exec_time int64)
+	}
+	
+	2. 在module中注册该接口
+	
+	module.GetServer().GetRPCServer().SetListener(m.listener)
+	
+
+	
+	
