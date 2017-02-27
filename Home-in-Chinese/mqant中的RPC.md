@@ -40,7 +40,7 @@ err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 
 1. session :
 
-	Gate网关服务器中维护的用户信息[详情见](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
+	Gate网关服务器中维护的用户信息[详情见Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
 
 2. msg		:
 
