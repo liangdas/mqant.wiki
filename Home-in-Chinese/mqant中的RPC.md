@@ -22,6 +22,7 @@ module.BaseModule中已经集成了RPC,使用方式如下
 r,err:=module.RpcInvoke(moduleType,handler,参数列表...)
 
 //不需要回复的调用
+
 err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 
 >golang支持协程,因此RPC调用摆脱了callback的束缚,虽然RPC是异步调用,但是我们可以按同步调用来编写代码。
