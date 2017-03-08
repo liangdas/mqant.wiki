@@ -56,6 +56,8 @@ err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 ###RPC性能监控
 mqant封装了RPC接口,同时也为开发者预留出来一些监控接口,通过这些接口可以用来监控,统计RPC的一下几类信息
 
+> 目前Master模块已经可以采集Module中的信息了,只要开启Master功能模块就会每个3秒自动上传一次实时信息
+
 	1. 超时的请求信息
 	2. 出现异常的请求 (主要是服务端出现未捕获的异常)
 	3. 执行成功的请求信息,包括该请求执行了多长时间
@@ -76,7 +78,7 @@ mqant封装了RPC接口,同时也为开发者预留出来一些监控接口,通�
 	
 	2. 在module中注册该接口
 	
-	module.GetServer().GetRPCServer().SetListener(m.listener)
+	module.SetListener(m.listener)
 	
 
 	
