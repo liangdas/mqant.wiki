@@ -33,7 +33,9 @@ Session是由Gate网关模块维护的,在客户端向后端业务模块发送�
 它的大致字段如下：
 
 	{
-	    Userid			string				
+	    Userid			string	
+	    IP				string
+	    Network		string  
 	    Sessionid		string				
 	    Serverid    	string				
 	    Settings		<key-value map> 	
@@ -41,11 +43,15 @@ Session是由Gate网关模块维护的,在客户端向后端业务模块发送�
 
 1. Userid			
 	需要调用Bind绑定来设置 默认为"" 当客户端登陆以后可以设置该参数,其他业务模块通过判断Userid来判断该连接是否合法
-2.	Sessionid		
+2.	IP		
+	客户端IP地址
+3.	Network		
+	网络类型 TCP websocket ...
+4.	Sessionid		
 	Gate网关模块生成的该连接唯一ID
-3. Serverid    	
+5. Serverid    	
 	Gate网关模块唯一ID，后端模块可以通过它来与Gate网关进行RPC调用
-4. Settings		
+6. Settings		
 	可以给这个连接设置一些参数,例如当用户加入对战房间以后可以设置一个参数
 	roomName="mqant"
 	
