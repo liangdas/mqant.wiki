@@ -2,6 +2,7 @@ mqant服务器的功能是以模块为单位的
 
 #模块定义
 	type Module interface {
+		Version()(string)	//模块代码的版本
 		GetType()(string)	//模块类型
 		OnInit(app App,settings *conf.ModuleSettings)
 		OnDestroy()
@@ -9,6 +10,17 @@ mqant服务器的功能是以模块为单位的
 	}
 	
 只要结构体实现了以上接口就可以被框架认为是一个模块
+
+##模块说明
+mqant中目前所有功能都是按Module来划分的,mqant中Moudule有以下这些特点
+
+1. 一个类型的Module代码相同
+2. 一个类型的Module可以在多个进程中运行
+3. 一个进程中,一个类型的模块最多只有一个实例
+
+因此在Module配置中一个类型的模块可以配置多个,但每一个模块只能被分配到不同的进程中（ProcessID不能重复）
+
+![alt mqant模块部署示意图](https://github.com/liangdas/mqant/wiki/images/mqant_module_diagram.png"mqant模块部署示意图")
 
 #创建自己的模块
 mqant已经为我们实现了基础的模块(module.BaseModule),这个模块已经提供了RPC以及对其他模块的RPC调用接口

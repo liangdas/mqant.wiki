@@ -13,7 +13,8 @@
 3. [mqant的HelloWorld](https://github.com/liangdas/mqant/wiki/mqant%E7%9A%84HelloWorld)
 
 #开发指南
-1. [mqant启动与配置](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8%E4%B8%8E%E9%85%8D%E7%BD%AE)
+1. [mqant启动](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8%E4%B8%8E%E9%85%8D%E7%BD%AE)
 2. [mqant中的模块](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9D%97)
-3. [mqant中的RPC](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84RPC)
-4. [Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
+3. [mqant配置](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8%E4%B8%8E%E9%85%8D%E7%BD%AE)
+4. [mqant中的RPC](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84RPC)
+5. [Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
