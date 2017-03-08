@@ -35,7 +35,7 @@ Session是由Gate网关模块维护的,在客户端向后端业务模块发送�
 	{
 	    Userid			string	
 	    IP				string
-	    Network		string  
+	    Network			string  
 	    Sessionid		string				
 	    Serverid    	string				
 	    Settings		<key-value map> 	
