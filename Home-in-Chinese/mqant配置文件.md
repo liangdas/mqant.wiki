@@ -196,7 +196,7 @@ mqant中目前所有功能都是按Module来划分的,mqant中Moudule有以下�
 
 因此在Module配置中一个类型的模块可以配置多个,但每一个模块只能被分配到不同的进程中（ProcessID不能重复）
 
-![alt mqant模块部署示意图](https://github.com/liangdas/mqant/wiki/images/mqant_module_diagram.png"mqant模块部署示意图")
+![alt mqant模块部署示意图](https://github.com/liangdas/mqant/wiki/images/mqant_module_diagram.png "mqant模块部署示意图")
 
 
 

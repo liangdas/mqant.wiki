@@ -20,7 +20,7 @@ mqant中目前所有功能都是按Module来划分的,mqant中Moudule有以下�
 
 因此在Module配置中一个类型的模块可以配置多个,但每一个模块只能被分配到不同的进程中（ProcessID不能重复）
 
-![alt mqant模块部署示意图](https://github.com/liangdas/mqant/wiki/images/mqant_module_diagram.png"mqant模块部署示意图")
+![alt mqant模块部署示意图](https://github.com/liangdas/mqant/wiki/images/mqant_module_diagram.png "mqant模块部署示意图")
 
 #创建自己的模块
 mqant已经为我们实现了基础的模块(module.BaseModule),这个模块已经提供了RPC以及对其他模块的RPC调用接口
