@@ -46,13 +46,21 @@ err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 >result,err:=module.RpcInvoke(“user”,"login","mqant",nil) 会出现异常无法调用
 
 2. 返回值可使用的参数类型
-	
-		bool
-		int64
-		long64
-		float64
-		string
-		map[string]interface{}
+
+		result:
+		
+			bool
+			int64
+			long64
+			float64
+			string
+			map[string]interface{}
+			
+		err:
+			string
+		
+		需要注意的是如果正常 err不能为nil要用“”  
+		pymqant也是不能用None要用""
 
 
 ###RPC的分类
