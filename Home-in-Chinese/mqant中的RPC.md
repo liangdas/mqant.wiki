@@ -19,13 +19,41 @@ module.BaseModule中已经集成了RPC,使用方式如下
 ###服务调用者
 在模块中调用其他模块
 
-r,err:=module.RpcInvoke(moduleType,handler,参数列表...)
+result,err:=module.RpcInvoke(moduleType,handler,参数列表...)
+
+result 是调用成功的返回值  
+err		是调用失败的失败原因
 
 //不需要回复的调用
 
 err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 
 >golang支持协程,因此RPC调用摆脱了callback的束缚,虽然RPC是异步调用,但是我们可以按同步调用来编写代码。
+
+###PRC可传数据类型
+1. 调用可以使用的参数数据类型
+
+		bool
+		int
+		long64
+		float32
+		float64
+		[]byte
+		string
+		map[string]interface{}
+	
+>注意调用参数不能为nil 如:
+>result,err:=module.RpcInvoke(“user”,"login","mqant",nil) 会出现异常无法调用
+
+2. 返回值可使用的参数类型
+	
+		bool
+		int64
+		long64
+		float64
+		string
+		map[string]interface{}
+
 
 ###RPC的分类
 
@@ -35,9 +63,10 @@ err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 
 由客户端发起请求,Gate网关模块负责路由和中转,这类请求参数类型相对固定
 
-	func handler(session map[string]interface{},msg map[string]interface{})(result string,err string)
+	func handler(session map[string]interface{},msg map[string]interface{})(result interface{},err string)
 	
-
+	result 调用成功的返回值(可选数值类型见上文)
+	err		调用失败时的异常说明
 1. session :
 
 	Gate网关服务器中维护的用户信息[详情见Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
@@ -63,6 +92,7 @@ mqant封装了RPC接口,同时也为开发者预留出来一些监控接口,通�
 	3. 执行成功的请求信息,包括该请求执行了多长时间
 
 ####如何监听
+
 	1. 实现以下接口
 	type mqrpc.RPCListener interface {
 		OnTimeOut(fn string ,Expired int64)
