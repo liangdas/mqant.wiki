@@ -70,13 +70,41 @@ mqant配置文件目前管理以下几个功能的配置信息
         "Login":[
                 {
                     "Id":"Login001",
-                    "ProcessID":"development"
+                    "ProcessID":"development",
+                    "Rabbitmq":{
+				    		"Uri"           :"amqp://user:pw@host:port/",
+				    		"Exchange"      :"mqant",
+				    		"ExchangeType"  :"direct",
+				    		"Queue"        	:"Login001",
+				    		"BindingKey"    :"Login001",
+				    		"ConsumerTag"   :"Login001"
+				    		}
                 }
         ],
         "Chat":[
                    {
                         "Id":"Chat001",
-                        "ProcessID":"development"
+                        "ProcessID":"development"，
+                        "Rabbitmq":{
+				    		"Uri"           :"amqp://user:pw@host:port/",
+				    		"Exchange"      :"mqant",
+				    		"ExchangeType"  :"direct",
+				    		"Queue"        	:"Chat001",
+				    		"BindingKey"    :"Chat001",
+				    		"ConsumerTag"   :"Chat001"
+				    		}
+                   },
+                   {
+                        "Id":"Chat002",
+                        "ProcessID":"development"，
+                        "Rabbitmq":{
+				    		"Uri"           :"amqp://user:pw@host:port/",
+				    		"Exchange"      :"mqant",
+				    		"ExchangeType"  :"direct",
+				    		"Queue"        	:"Chat002",
+				    		"BindingKey"    :"Chat002",
+				    		"ConsumerTag"   :"Chat002"
+				    		}
                    }
                ]
 	},
@@ -187,6 +215,21 @@ Module 字段是最重要的一个配置项,其中的子节点字段格式为
 
 	模块的自定义参数,例如Gate网关模块就有TCP,websocket通信的相关配置等等
 
+##Rabbitmq配置说明
+
+Rabbitmq 可以按最简单的方式来配置,如
+
+	"Rabbitmq":{
+    		"Uri"           :"amqp://user:pw@host:port/",
+    		"Exchange"      :"所有模块可以共用一个Exchange",
+    		"ExchangeType"  :"direct",
+    		"Queue"        	:"每一个模块,在每一个进程中queue分开",
+    		"BindingKey"    :"与queue相同,rpcclient连接服务时使用",
+    		"ConsumerTag"   :"随便"
+    }
+
+	详细可见上文配置文件模板
+	
 ##模块部署说明
 mqant中目前所有功能都是按Module来划分的,mqant中Moudule有以下这些特点
 
