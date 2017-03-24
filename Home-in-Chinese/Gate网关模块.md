@@ -1,4 +1,4 @@
-###说明
+### 说明
 mqant中的Gate网关模块相对来说非常重要,它有以下几个功能:
 
 1. 与客户端建立长连接,心跳包检测等
@@ -6,7 +6,7 @@ mqant中的Gate网关模块相对来说非常重要,它有以下几个功能:
 3. MQTT数据包解析和发送
 4. 客户端请求的路由工作
 
-##Gate网关模块的使用
+## Gate网关模块的使用
 gate网关模块包含的功能虽然多,但在实际开发时并不需要做过多的二次开发,开发者只需要继承gate.Gate这个基础模块即可,如下:
 
 	type Gate struct {
@@ -23,11 +23,11 @@ gate网关模块包含的功能虽然多,但在实际开发时并不需要做过
 		gate.Gate.SetStorageHandler(gate)	//设置持久化处理器
 	}
 
-###客户端消息的路由和转发
+### 客户端消息的路由和转发
 
 [通信协议与客户端支持介绍](https://github.com/liangdas/mqant/wiki/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE%E4%B8%8E%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%94%AF%E6%8C%81%E4%BB%8B%E7%BB%8D)
 
-###Session
+### Session
 Session是由Gate网关模块维护的,在客户端向后端业务模块发送消息是,Gate网关模块负责路由并转发,在转发消息时会默认将该连接的Session信息发送给后端业务模块
 
 它的大致字段如下：
@@ -69,7 +69,7 @@ mqant为Session封装了Session类, Session类实现了一系列的方法,开发
 	Send(topic  string,body []byte) //给这个链接发送一个消息
 	...
 
-###Session持久化
+### Session持久化
 如果我们不希望客户端网络中断以后导致Session数据丢失,以保证客户端在指定时间内重连以后能继续使用这些数据,我们需要对用户的Session进行持久化
 
 Gate网关模块目前提供一个接口用来控制Session的持久化,但具体的持久化方式需要开发者自己来实现

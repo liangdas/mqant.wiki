@@ -12,7 +12,7 @@ mqant服务器的启动非常简单
 app.Run(...)加入所有编写好的模块即可
 
 
-#mqant服务器启动命令
+# mqant服务器启动命令
 mqant服务器被编译以后是一个可执行的二进制文件,这里假设名为server
 
 linux运行命令为
@@ -30,7 +30,7 @@ log		【可选】日志文件存储目录
 	pid.access.log    用mqant日志模块打印的正常日志
 	pid.error.log     用mqant日志模块打印的错误日志
 
-#mqant服务器启动流程
+# mqant服务器启动流程
 mqant服务器首先会从配置文件中导出配置的module列表的配置参数
 
 然后根据module中ProcessID参数来判断该进程是否初始化这个模块

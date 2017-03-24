@@ -1,7 +1,7 @@
-#安装mqant
+# 安装mqant
 以下教程已默认您已具备了golang语言开发的基础知识
 
-##创建项目
+## 创建项目
 
 	设置【项目】目录到 GOPATH 后获取相关依赖：
 	go get github.com/scottkiss/gosshtool

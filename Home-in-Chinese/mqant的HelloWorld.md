@@ -37,7 +37,7 @@ go install server
 	[debug  ] RPCClient close success type(Chat) id(127.0.0.1:Chat)
 	[release] mqant closing down (signal: interrupt)
 
-#启动网页版本客户端
+# 启动网页版本客户端
 编译 mqantserver：
 
 go install client
@@ -47,17 +47,17 @@ go install client
 访问地址为：http://127.0.0.1:8080/mqant/index.html
 
 
-#启动python版本客户端
+# 启动python版本客户端
 
 执行src/client/mqtt_chat_client.py即可 需要安装paho.mqtt库,请自行百度
 
-#Demo演示说明
+# Demo演示说明
 	1. 启动服务器
 	2. 启动网页客户端	(默认房间名,用户名)
 	4. 登陆成功后就可以聊天了
 
 
-#项目目录结构
+# 项目目录结构
 [https://github.com/liangdas/mqantserver](https://github.com/liangdas/mqantserver) 仓库中包含了mqant框架,所用到的第三方库,聊天Demo服务端,聊天代码客户端代码
 
 	bin		
