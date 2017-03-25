@@ -22,6 +22,7 @@ QQ交流群 :463735103
 3. [mqant配置](https://github.com/liangdas/mqant/wiki/mqant%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
 4. [mqant中的RPC](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84RPC)
 5. [Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
+6. [客户端库](https://github.com/liangdas/mqant/wiki/mqant%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
 # 版本日志
 ###[v1.2.0新特性](https://github.com/liangdas/mqant/wiki/v1.2.0)
