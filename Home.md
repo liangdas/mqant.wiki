@@ -1,25 +1,30 @@
-#Welcome to the mqant wiki!
-#基础内容
+# 社区
+QQ交流群 :463735103
+
+技术交流社区:[www.mqant.com](http://www.mqant.com)
+
+# 基础内容
 [了解 Golang 的 workspace](http://studygolang.com/articles/5936)
-#概述
+# 概述
 1. [mqant的设计动机](https://github.com/liangdas/mqant/wiki/mqant%E7%9A%84%E8%AE%BE%E8%AE%A1%E5%8A%A8%E6%9C%BA)
 2. [mqant框架介绍](https://github.com/liangdas/mqant/wiki/%E6%AC%A2%E8%BF%8E%E4%BD%BF%E7%94%A8mqant)
 3. [框架架构概述](https://github.com/liangdas/mqant/wiki/mqant%E6%A1%86%E6%9E%B6%E6%A6%82%E8%BF%B0)
 4. [通信协议与客户端支持](https://github.com/liangdas/mqant/wiki/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE%E4%B8%8E%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%94%AF%E6%8C%81%E4%BB%8B%E7%BB%8D)
 
-#教程
+# 教程
 1. [安装mqant](https://github.com/liangdas/mqant/wiki/%E5%AE%89%E8%A3%85mqant)
 2. [术语解释](https://github.com/liangdas/mqant/wiki/%E6%9C%AF%E8%AF%AD%E8%A7%A3%E9%87%8A)
 3. [mqant的HelloWorld](https://github.com/liangdas/mqant/wiki/mqant%E7%9A%84HelloWorld)
 
-#开发指南
+# 开发指南
 1. [mqant启动](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8)
 2. [mqant中的模块](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9D%97)
 3. [mqant配置](https://github.com/liangdas/mqant/wiki/mqant%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
 4. [mqant中的RPC](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84RPC)
 5. [Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
 
-#版本日志
+# 版本日志
+###[v1.2.0新特性](https://github.com/liangdas/mqant/wiki/v1.2.0)
 ###[v1.1.0新特性](https://github.com/liangdas/mqant/wiki/v1.1.0)
 
 		
