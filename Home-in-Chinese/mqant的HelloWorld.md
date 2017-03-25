@@ -33,7 +33,11 @@
 		
 		message:	{"roomName": "mqant"}
 	
-	如果topic添加了msgid,则服务器会返回一条回复消息
+		服务器会广播消息给所有聊天室成员
+		
+		topic:		Chat/OnJoin
+			
+		message:	{"users": [“liangdas”]}
 
 3. 发送一条聊天
 
@@ -43,7 +47,11 @@
 		
 		message:	{"roomName": "mqant","from":"liangdas","target":"*","content": "大家好!!"}
 	
-	如果topic添加了msgid,则服务器会返回一条回复消息
+		服务器会广播消息给所有聊天室成员
+		
+		topic:		Chat/OnChat
+			
+		message:	{"roomName": "mqant","from":"liangdas","target":"*","msg":"大家好!!"}
 	
 
 # Demo说明
