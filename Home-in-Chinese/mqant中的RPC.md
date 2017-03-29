@@ -67,6 +67,55 @@ err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 		pymqant也是不能用None要用""
 
 
+## RPC路由规则
+mqant 每一类模块可以部署到多台服务器中,因此需要一个moduleId对同一类模块进行区分,moduleID在配置文件中指定
+
+module.RpcInvoke(moduleType string, _func string, params ...interface{})
+
+### 模块RPC调用规则：
+1. 指定唯一的moduleId,可以找到唯一的模块服务
+
+	app.GetServersById(moduleId string)
+
+2. 指定模块类型，可以找到模块服务的列表
+
+	app.GetServersByType(Type string) []*module.ServerSession
+
+3. 指定模块类型,可以找到唯一的模块服务
+
+	app.GetRouteServers(filter string, hash string) (s *module.ServerSession, err error)
+	1. 只指定模块类型
+		
+		app.GetRouteServers(“Chat”, hash string)
+		
+		hash 为去模参数
+		也可以通过app.Route("Chat",ChatRoute)指定取模规则来筛选
+		1. gate模块的取模字段会根据情况来定
+			1. 如果userID已bind 那么会使用userID来取模
+			2. 如果userID未bind 会使用gate的moduleID来取模
+		2. 普通后端的模块默认使用moduleID来取模
+	2. 模块类型和模块id，可以找到唯一的模块服务
+		
+		app.GetRouteServers(“Chat@Chat001”, hash string)
+	
+4. BaseModule封装了RPC调用
+
+	module.RpcInvoke(moduleType string, _func string, params ...interface{})
+	
+	moduleType   [moduleType@moduleID]
+
+	会使用moduleID来作为 hash值
+
+
+4. GateModuleRPC调用
+
+	gate模块中客户端消息路由时的取模字段会根据情况来定
+
+	1. 如果userID已bind 那么会使用userID来取模
+	2. 如果userID未bind 会使用gate的moduleID来取模
+
+	
+	
 ## RPC的分类
 
 在mqant中rpc调用可分为两类：
