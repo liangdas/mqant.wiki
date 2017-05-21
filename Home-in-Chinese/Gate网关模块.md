@@ -28,6 +28,8 @@ gate网关模块包含的功能虽然多,但在实际开发时并不需要做过
 [通信协议与客户端支持介绍](https://github.com/liangdas/mqant/wiki/%E9%80%9A%E4%BF%A1%E5%8D%8F%E8%AE%AE%E4%B8%8E%E5%AE%A2%E6%88%B7%E7%AB%AF%E6%94%AF%E6%8C%81%E4%BB%8B%E7%BB%8D)
 
 ### Session
+> 注意v1.3.0中Session rpc传送已经由map改为protobuf编码过的byte[],并且会由rpc接口自动转换,无需手动gate.NewSession
+
 Session是由Gate网关模块维护的,在客户端向后端业务模块发送消息是,Gate网关模块负责路由并转发,在转发消息时会默认将该连接的Session信息发送给后端业务模块
 
 它的大致字段如下：

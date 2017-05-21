@@ -66,6 +66,83 @@ err:=module.RpcInvokeNR(moduleType,handler,参数列表...)
 		需要注意的是如果正常 err不能为nil要用“”  
 		pymqant也是不能用None要用""
 
+## RPC自定义参数数据结构
+> 我们常常需要在模块之间传输自定义的数据结构，v1.3.0版本的rpc支持了自定义数据结构的序列化和反序列接口。
+
+### 如何使用?
+
+1. 实现module.RPCSerialize接口
+
+		/**
+		rpc 自定义参数序列化接口
+		 */
+		type RPCSerialize interface {
+			/**
+			序列化 结构体-->[]byte
+			param 需要序列化的参数值
+			@return ptype 当能够序列化这个值,并且正确解析为[]byte时 返回改值正确的类型,否则返回 ""即可
+			@return p 解析成功得到的数据, 如果无法解析该类型,或者解析失败 返回nil即可
+			@return err 无法解析该类型,或者解析失败 返回错误信息
+			 */
+			Serialize(param interface{})(ptype string,p []byte, err error)
+			/**
+			反序列化 []byte-->结构体
+			ptype 参数类型 与Serialize函数中ptype 对应
+			b   参数的字节流
+			@return param 解析成功得到的数据结构
+			@return err 无法解析该类型,或者解析失败 返回错误信息
+			 */
+			Deserialize(ptype string,b []byte)(param interface{},err error)
+			/**
+			返回这个接口能够处理的所有类型
+			 */
+			GetTypes()([]string)
+		}
+		
+		eg
+		
+		/**
+		自定义rpc参数序列化反序列化  Session
+		 */
+		func (gate *Gate)Serialize(param interface{})(ptype string,p []byte, err error){
+			switch v2:=param.(type) {
+			case Session:
+				bytes,err:=v2.Serializable()
+				if err != nil{
+					return "SESSION",nil,err
+				}
+				return "SESSION",bytes,nil
+			default:
+				return "", nil,fmt.Errorf("args [%s] Types not allowed",reflect.TypeOf(param))
+			}
+		}
+		
+		func (gate *Gate)Deserialize(ptype string,b []byte)(param interface{},err error){
+			switch ptype {
+			case "SESSION":
+				mps,errs:= NewSession(gate.App,b)
+				if errs!=nil{
+					return	nil,errs
+				}
+				return mps,nil
+			default:
+				return	nil,fmt.Errorf("args [%s] Types not allowed",ptype)
+			}
+		}
+
+2. 将接口添加到系统中
+
+		//添加Session结构体的序列化操作类
+		err:=module.App.AddRPCSerialize("gate",gate)
+		if err!=nil{
+			log.Warning("Adding session structures failed to serialize interfaces",err.Error())
+		}
+
+如此便完成了,以后我们可以通过rpc直接传输gate.Session这个数据结构了
+> 注意所有的数据结构名称(ptype)不能重复，rpc已内置了几个类型
+
+	eg. 
+	result,e:=serverSession.Call("Login",gate.Session,"hello","world")
 
 ## RPC路由规则
 mqant 每一类模块可以部署到多台服务器中,因此需要一个moduleId对同一类模块进行区分,moduleID在配置文件中指定

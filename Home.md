@@ -25,6 +25,7 @@ QQ交流群 :463735103
 6. [客户端库](https://github.com/liangdas/mqant/wiki/mqant%E5%AE%A2%E6%88%B7%E7%AB%AF)
 
 # 版本日志
+###[v1.3.0新特性](https://github.com/liangdas/mqant/wiki/v1.3.0)
 ###[v1.2.0新特性](https://github.com/liangdas/mqant/wiki/v1.2.0)
 ###[v1.1.0新特性](https://github.com/liangdas/mqant/wiki/v1.1.0)
 
