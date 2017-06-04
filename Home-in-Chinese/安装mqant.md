@@ -4,11 +4,10 @@
 ## 创建项目
 
 	设置【项目】目录到 GOPATH 后获取相关依赖：
-	go get github.com/scottkiss/gosshtool
-	go get github.com/astaxie/beego
+	go get github.com/gorilla/mux
 	go get github.com/gorilla/websocket
 	go get github.com/streadway/amqp
-	go get github.com/liangdas/mqant
+	go get github.com/golang/protobuf
 	
 执行完以后项目目录下将生成以下目录
 

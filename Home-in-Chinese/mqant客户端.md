@@ -8,11 +8,13 @@ https://github.com/eclipse/paho.mqtt.python
 
 ## JavaScript/websocket
 
-[https://github.com/liangdas/mqantserver/blob/master/bin/console/js/lib/mqttws31.js](https://github.com/liangdas/mqantserver/blob/master/bin/console/js/lib/mqttws31.js)
+[https://github.com/liangdas/mqantserver/blob/master/bin/chat/js/lib/mqttws31.js](https://github.com/liangdas/mqantserver/blob/master/bin/chat/js/lib/mqttws31.js)
 
-[https://github.com/liangdas/mqantserver/blob/master/bin/console/js/lib/mqantlib.js](https://github.com/liangdas/mqantserver/blob/master/bin/console/js/lib/mqantlib.js)
+[https://github.com/liangdas/mqantserver/blob/master/bin/chat/js/lib/mqantlib.js](https://github.com/liangdas/mqantserver/blob/master/bin/chat/js/lib/mqantlib.js)
 
 ## Unity
+
+> 注意：由于测试服务器已换成mqant.com 因此客户端代码中也请修改一下请求地主，并且请求类型由wss改为ws
 
 [https://github.com/lulucas/mqant-UnityExample](https://github.com/lulucas/mqant-UnityExample)
 
@@ -23,7 +25,7 @@ https://github.com/eclipse/paho.mqtt.python
 # 客户端快速测试
 如果你需要测试其他语言的mqtt客户端，可以使用mqant提供的测试接口来测试,同时欢迎将提交代码到mqant
 ### tcp mqtt :
-	host: h5link.com
+	host: mqant.com
 	port: 3563
 	protocol=mqtt.MQTTv31
 	tcp:  tls/TLSv1
@@ -32,7 +34,7 @@ https://github.com/eclipse/paho.mqtt.python
 	https://curl.haxx.se/docs/caextract.html
 
 ### websocket mqtt :
-	host: wss://www.h5link.com:3653/mqant
+	host: ws://www.mqant.com:3653/mqant
 	protocol=mqtt.MQTTv31
 	
 ### 测试协议
