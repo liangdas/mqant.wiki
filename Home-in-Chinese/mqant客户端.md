@@ -4,6 +4,8 @@ mqant gate网关支持mqtt协议,因此客户端可以直接用mqtt客户端库
 
 https://github.com/eclipse/paho.mqtt.python
 
+[各种语言的mqtt客户端开发库收集(非常全)](https://github.com/mqtt/mqtt.github.io/wiki/libraries)
+
 # mqant客户端库
 
 ## JavaScript/websocket
