@@ -27,6 +27,7 @@ QQ交流群 :463735103
 
 # 版本日志
 
+### [v1.4.0新特性](https://github.com/liangdas/mqant/wiki/v1.4.0)
 ### [v1.3.0新特性](https://github.com/liangdas/mqant/wiki/v1.3.0)
 ### [v1.2.0新特性](https://github.com/liangdas/mqant/wiki/v1.2.0)
 ### [v1.1.0新特性](https://github.com/liangdas/mqant/wiki/v1.1.0)
