@@ -233,17 +233,24 @@ mqant封装了RPC接口,同时也为开发者预留出来一些监控接口,通�
 ## 如何监听
 
 	1. 实现以下接口
-	type mqrpc.RPCListener interface {
-		OnTimeOut(fn string ,Expired int64)
-		OnError(fn string,params []interface{},err error)
-		/**
-		fn 		方法名
-		params		参数
-		result		执行结果
-		exec_time 	方法执行时间 单位为 Nano 纳秒  1000000纳秒等于1毫秒
-		 */
-		OnComplete(fn string,params []interface{},result *ResultInfo,exec_time int64)
-	}
+	type RPCListener interface {
+			/**
+			BeforeHandle会对请求做一些前置处理，如：检查当前玩家是否已登录，打印统计日志等。
+			@session  可能为nil
+			return error  当error不为nil时将直接返回改错误信息而不会再执行后续调用
+			 */
+			BeforeHandle(fn string,session gate.Session, callInfo *CallInfo)error
+			OnTimeOut(fn string, Expired int64)
+			OnError(fn string, callInfo *CallInfo, err error)
+			/**
+			fn 		方法名
+			params		参数
+			result		执行结果
+			exec_time 	方法执行时间 单位为 Nano 纳秒  1000000纳秒等于1毫秒
+			*/
+			OnComplete(fn string, callInfo *CallInfo, result *rpcpb.ResultInfo, exec_time int64)
+		}
+
 	
 	2. 在module中注册该接口
 	
