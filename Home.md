@@ -27,6 +27,12 @@ QQ交流群 :463735103
 8. [分布式跟踪系统的使用](https://github.com/liangdas/mqant/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E8%B7%9F%E8%B8%AA%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%8F%A3%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 
 # 版本日志
+### [v1.6.2新特性](https://github.com/liangdas/mqant/wiki/v1.6.2)
+
+### [v1.6.1新特性](https://github.com/liangdas/mqant/wiki/v1.6.1)
+
+### [v1.6.0新特性](https://github.com/liangdas/mqant/wiki/v1.6.0)
+
 ### [v1.5.0新特性](https://github.com/liangdas/mqant/wiki/v1.5.0)
 
 ### [v1.4.0新特性](https://github.com/liangdas/mqant/wiki/v1.4.0)
