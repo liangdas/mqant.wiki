@@ -27,6 +27,7 @@ QQ交流群 :463735103
 8. [客户端库](https://github.com/liangdas/mqant/wiki/mqant%E5%AE%A2%E6%88%B7%E7%AB%AF)
 9. [分布式跟踪系统的使用](https://github.com/liangdas/mqant/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E8%B7%9F%E8%B8%AA%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%8F%A3%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
 10. [日志模块配置](https://github.com/liangdas/mqant/wiki/mqant%E6%97%A5%E5%BF%97%E6%A8%A1%E5%9D%97%E9%85%8D%E7%BD%AE)
+11. [mqant如何分布式部署](https://github.com/liangdas/mqant/wiki/mqant%E5%A6%82%E4%BD%95%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2)
 
 
 
