@@ -2,7 +2,7 @@
 
 mqant RPC本身是一个相对独立的功能,RPC有以下的几个特点:
 
-1. 支持golan chan和rabbitmq两种通信方式,未来还会扩展其他的通信方式
+1. 目前支持golan chan，rabbitmq，redis，udp 通信方式,未来还会扩展其他的通信方式
 2. 自动选择通信方式,对开发者完全透明,当被调用模块在同一个进程中时使用golan chan
 
 ## 在模块中使用RPC
