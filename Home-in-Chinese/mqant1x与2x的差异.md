@@ -40,7 +40,7 @@
 
 # 初始化函数调用时差异
 
-> mqant的服务发现相关配置不在配置文件中指定,而是在mqant.CreateApp函数传入,这一点参考了go-micro的设计理念,根据灵活
+> mqant的服务发现相关配置不在配置文件中指定,而是在mqant.CreateApp函数传入,这一点参考了go-micro的设计理念,更加灵活
 
 
     rs:=registry.DefaultRegistry //etcdv3.NewRegistry()

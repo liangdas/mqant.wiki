@@ -15,7 +15,7 @@ mqant从项目发起时的目标便是一套分布式的微服务架构,但因�
 
 # 复用go-micro服务发现插件
 
-因为参考了go-micro的接口设计,mqant几乎可以还无成本的复用go-micro开发的所有服务发现相关插件
+因为参考了go-micro的接口设计,mqant几乎可以毫无成本的复用go-micro开发的所有服务发现相关插件
 
 1. registry
 
@@ -43,8 +43,7 @@ mqant从项目发起时的目标便是一套分布式的微服务架构,但因�
 
 # 只保留了nats作为rpc通道
 
-    mqant 1x版本提供了rabbitmq,redis,udp通道,go-micro更是提供了grpc等rpc通道，但mqant在
-
+mqant 1x版本提供了rabbitmq,redis,udp通道,go-micro更是提供了grpc等rpc通道，但mqant在
 2x版本中只保留了nats作为唯一的rpc通道,这样做一方面维护成本的考虑,另外一方面是想保持mqant设计理念
 的纯净,太多的rpc通道各有差异，导致最终的rpc效果并不理想（我想go-micro性能问题可能正在于此），不过
 mqant保留了扩展接口，以后有机会新增通道。
