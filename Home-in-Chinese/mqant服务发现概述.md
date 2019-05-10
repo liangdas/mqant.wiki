@@ -1,10 +1,10 @@
 # 概述
-> 当前mqant 2.0 还在<font color=red>real分支</font>
+> 当前mqant 2x 还在<font color=red>real分支</font>
 
 mqant从项目发起时的目标便是一套分布式的微服务架构,但因为精力有限一直没能开发出微服务的标配服务发现功能,
 不过从2.0开始mqant也支持服务发现了(^_^)
 
-# mqant 2.0 依赖组件
+# mqant 2x 依赖组件
 
     1. nats
     2. consul 或 etcdv3等服务发现组件
@@ -38,14 +38,14 @@ mqant从项目发起时的目标便是一套分布式的微服务架构,但因�
 
 # 完整保持了mqant已有接口的兼容性
 
-虽然mqant在1.0版本中没有服务发现的相关功能,但整体的设计还是跟go-micro差不太多,因此在移植服务发现时
+虽然mqant在1x版本中没有服务发现的相关功能,但整体的设计还是跟go-micro差不太多,因此在移植服务发现时
 基本保持了对已有接口的兼容。并且还针对服务发现进行了扩展,以满足各种服务治理的需求
 
 # 只保留了nats作为rpc通道
 
-    mqant 1.0版本提供了rabbitmq,redis,udp通道,go-micro更是提供了grpc等rpc通道，但mqant在
+    mqant 1x版本提供了rabbitmq,redis,udp通道,go-micro更是提供了grpc等rpc通道，但mqant在
 
-2.0版本中只保留了nats作为唯一的rpc通道,这样做一方面维护成本的考虑,另外一方面是想保持mqant设计理念
+2x版本中只保留了nats作为唯一的rpc通道,这样做一方面维护成本的考虑,另外一方面是想保持mqant设计理念
 的纯净,太多的rpc通道各有差异，导致最终的rpc效果并不理想（我想go-micro性能问题可能正在于此），不过
 mqant保留了扩展接口，以后有机会新增通道。
 

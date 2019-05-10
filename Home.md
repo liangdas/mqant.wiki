@@ -16,11 +16,11 @@ QQ交流群 :463735103
 2. [术语解释](https://github.com/liangdas/mqant/wiki/%E6%9C%AF%E8%AF%AD%E8%A7%A3%E9%87%8A)
 3. [mqant的HelloWorld](https://github.com/liangdas/mqant/wiki/mqant%E7%9A%84HelloWorld)
 
-# mqant2.0 (支持服务发现)
+# mqant2x (支持服务发现)
 
 1. [mqant服务发现概述](https://github.com/liangdas/mqant/wiki/mqant%E6%9C%8D%E5%8A%A1%E5%8F%91%E7%8E%B0%E6%A6%82%E8%BF%B0)
-2. [mqant1.0与2.0的差异](https://github.com/liangdas/mqant/wiki/mqant1.0%E4%B8%8E2.0%E7%9A%84%E5%B7%AE%E5%BC%82)
-3. [mqant2.0的扩展](https://github.com/liangdas/mqant/wiki/mqant2.0%E7%9A%84%E6%89%A9%E5%B1%95)
+2. [mqant1x与2x的差异](https://github.com/liangdas/mqant/wiki/mqant1.0%E4%B8%8E2.0%E7%9A%84%E5%B7%AE%E5%BC%82)
+3. [mqant2x的扩展](https://github.com/liangdas/mqant/wiki/mqant2.0%E7%9A%84%E6%89%A9%E5%B1%95)
 
 # 开发指南
 1. [mqant启动](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8)
