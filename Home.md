@@ -16,6 +16,10 @@ QQ交流群 :463735103
 2. [术语解释](https://github.com/liangdas/mqant/wiki/%E6%9C%AF%E8%AF%AD%E8%A7%A3%E9%87%8A)
 3. [mqant的HelloWorld](https://github.com/liangdas/mqant/wiki/mqant%E7%9A%84HelloWorld)
 
+# mqant2.0 (支持服务发现)
+
+1. [mqant服务发现概述](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8)
+
 # 开发指南
 1. [mqant启动](https://github.com/liangdas/mqant/wiki/mqant%E5%90%AF%E5%8A%A8)
 2. [mqant中的模块](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84%E6%A8%A1%E5%9D%97)
