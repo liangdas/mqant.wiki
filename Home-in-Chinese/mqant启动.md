@@ -1,3 +1,8 @@
+# 启动服务发现组件
+
+1. gnatsd
+2. consul agent --dev
+
 mqant服务器的启动非常简单
 
 	conf.LoadConfig(f.Name()) //加载配置文件
