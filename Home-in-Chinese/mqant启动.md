@@ -5,11 +5,12 @@
 
 mqant服务器的启动非常简单
 
-	conf.LoadConfig(f.Name()) //加载配置文件
-	app:=mqant.CreateApp()
-	app.Configure(conf.Conf)  //配置信息
-	//app.Route("Chat",ChatRoute)
-	app.Run(true,				//Debug模式
+	app := mqant.CreateApp(
+    		module.Debug(true), //是否开启debug模式
+    		module.Configure("/work/go/joy-go/bin/conf/server.json"), // 配置
+    		module.ProcessID("development"), //模块组ID
+    )
+	app.Run(
 			gate.Module(),	//这是默认网关模块,是必须的支持 TCP,websocket,MQTT协议
 			login.Module(), //这是用户登录验证模块
 			chat.Module())  //这是聊天模块

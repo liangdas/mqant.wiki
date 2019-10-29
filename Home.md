@@ -28,16 +28,22 @@ QQ交流群 :463735103
 3. [mqant与客户端通信数据结构](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%8E%E5%AE%A2%E6%88%B7%E7%AB%AF%E9%80%9A%E4%BF%A1%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84)
 4. [mqant配置](https://github.com/liangdas/mqant/wiki/mqant%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6)
 5. [mqant中的RPC](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%AD%E7%9A%84RPC)
-6. [mqant中RPC的注意事项](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%ADRPC%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
-7. [Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
-8. [客户端库](https://github.com/liangdas/mqant/wiki/mqant%E5%AE%A2%E6%88%B7%E7%AB%AF)
-9. [分布式跟踪系统的使用](https://github.com/liangdas/mqant/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E8%B7%9F%E8%B8%AA%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%8F%A3%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
-10. [日志模块配置](https://github.com/liangdas/mqant/wiki/mqant%E6%97%A5%E5%BF%97%E6%A8%A1%E5%9D%97%E9%85%8D%E7%BD%AE)
-11. [mqant如何分布式部署](https://github.com/liangdas/mqant/wiki/mqant%E5%A6%82%E4%BD%95%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2)
+6. [mqant中RPC可传数据类型](https://github.com/liangdas/mqant/wiki/mqant中RPC可传数据类型)
+7. [mqant中RPC的注意事项](https://github.com/liangdas/mqant/wiki/mqant%E4%B8%ADRPC%E7%9A%84%E6%B3%A8%E6%84%8F%E4%BA%8B%E9%A1%B9)
+8. [Gate网关模块](https://github.com/liangdas/mqant/wiki/Gate%E7%BD%91%E5%85%B3%E6%A8%A1%E5%9D%97)
+9. [客户端库](https://github.com/liangdas/mqant/wiki/mqant%E5%AE%A2%E6%88%B7%E7%AB%AF)
+10. [分布式跟踪系统的使用](https://github.com/liangdas/mqant/wiki/%E5%88%86%E5%B8%83%E5%BC%8F%E8%B7%9F%E8%B8%AA%E7%B3%BB%E7%BB%9F%E6%8E%A5%E5%8F%A3%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E)
+11. [日志模块配置](https://github.com/liangdas/mqant/wiki/mqant%E6%97%A5%E5%BF%97%E6%A8%A1%E5%9D%97%E9%85%8D%E7%BD%AE)
+12. [mqant如何分布式部署](https://github.com/liangdas/mqant/wiki/mqant%E5%A6%82%E4%BD%95%E5%88%86%E5%B8%83%E5%BC%8F%E9%83%A8%E7%BD%B2)
 
+# 网关路由规则
 
+1. [mqant网关uri路由模块](https://github.com/liangdas/mqant/wiki/mqant网关uri路由模块)
+2. [IM通信协议示例](https://github.com/liangdas/mqant/wiki/IM通信协议示例)
 
 # 版本日志
+### [v2.5.0新特性](https://github.com/liangdas/mqant/wiki/v2.5.0)
+### [v2.0.0新特性](https://github.com/liangdas/mqant/wiki/v2.0.0)
 ### [v1.6.3新特性](https://github.com/liangdas/mqant/wiki/v1.6.3)
 
 ### [v1.6.2新特性](https://github.com/liangdas/mqant/wiki/v1.6.2)
