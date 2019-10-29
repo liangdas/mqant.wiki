@@ -54,7 +54,8 @@ module.RpcInvoke(moduleType string, _func string, params ...interface{})
          */
         RpcCall(ctx context.Context, moduleType, _func string, param mqrpc.ParamOption, opts ...selector.SelectOption) (interface{}, string)
 
-
+        + 支持设置调用超时时间
+        + 支持自定义的服务节点选择
 
 2. 指定唯一的moduleId,可以找到唯一的模块服务
 
