@@ -56,7 +56,7 @@
 ### 默认值
 如若不传,mqant默认使用nats和consul的本机实例,你只需要在本机执行以下命令后即可实现mqant服务发现功能
 
-gnats
+gnatsd
 
 consul agent --dev
 
