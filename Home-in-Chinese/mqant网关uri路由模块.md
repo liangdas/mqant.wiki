@@ -15,7 +15,7 @@ mqant gate网关的默认路由规则为
 
 ## 示例
 
-见 [mqant的RPC注意事项](IM通信协议示例.md)
+见 [mqant的RPC注意事项](IM通信协议示例)
 
 # 如何启用模块
 
