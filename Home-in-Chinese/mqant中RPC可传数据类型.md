@@ -103,7 +103,7 @@
 
         log.Info("RpcInvoke %v , err %v",r.id,err)
 
-        //v3.x以后新增的RPC通信方式,RpcCall可以实现更丰富更灵活的RPC调用
+        //v2.5以后新增的RPC通信方式,RpcCall可以实现更丰富更灵活的RPC调用
         err=mqrpc.Marshal(r, func() (reply interface{}, errstr interface{}) {
             ctx,_:=context.WithTimeout(context.TODO(),time.Second*3)
             return self.RpcCall(ctx,"webapp","sendMessage",
