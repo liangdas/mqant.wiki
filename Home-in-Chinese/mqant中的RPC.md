@@ -81,28 +81,28 @@ mqant参考redis封装了几个RPC返回类型断言,方便开发者使用
 
 1. 自定义结构断言
 
-    r:=new(rsp)
-    err:=mqrpc.Marshal(r, func() (reply interface{}, errstr interface{}) {
-        return self.RpcInvoke("webapp","sendMessage",&req{id:"hello 我是RpcInvoke"})
-    })
+        r:=new(rsp)
+        err:=mqrpc.Marshal(r, func() (reply interface{}, errstr interface{}) {
+            return self.RpcInvoke("webapp","sendMessage",&req{id:"hello 我是RpcInvoke"})
+        })
 
-    log.Info("RpcInvoke %v , err %v",r.id,err)
+        log.Info("RpcInvoke %v , err %v",r.id,err)
 
 2. 字符串断言
 
-    rstr,err:=mqrpc.String(self.RpcInvoke("xxx","sayhello","hello 我是RpcInvoke"}))
+        rstr,err:=mqrpc.String(self.RpcInvoke("xxx","sayhello","hello 我是RpcInvoke"}))
 
-    log.Info("RpcInvoke %v , err %v",rstr,err)
+        log.Info("RpcInvoke %v , err %v",rstr,err)
 
 3. 其他类型断言
 
-    int
+        int
 
-    bool
+        bool
 
-    map\[string\]string
+        map\[string\]string
 
-    ....
+        ....
 
 ## RPC的分类
 
