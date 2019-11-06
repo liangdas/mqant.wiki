@@ -10,6 +10,7 @@
 		[]byte
 		string
 		map[string]interface{}
+		protocol buffer结构体
 		自定义结构体
 
 >注意调用参数不能为nil 如:
@@ -25,6 +26,7 @@
 			float64
 			string
 			map[string]interface{}
+			protocol buffer结构体
 			自定义结构体
 
 		err:
@@ -37,6 +39,44 @@
 > 我们常常需要在模块之间传输自定义的数据结构，目前mqantRPC支持两种模式使用自定义数据结构
 
 ### 方式一 实现mqrpc.Marshaler接口(推荐)
+这种方式只能在v1.0.0以上版本使用
+
+#### 注意事项:
+
+    1. proto.Message是protocol buffer约定的数据结构,因此需要双方都能够明确数据结构的类型（可以直接断言的）
+    2. 服务函数返回结构一定要用指针(*rpcpb.ResultInfo)否则mqant无法识别 (见下文)
+
+#### 如何使用？
+
+1. 实现带proto.Message接口的数据结构(.proto生成的go结构体就是)
+
+
+2. 在RPC函数直接使用即可
+
+
+        func (self *MyModule) OnInit(app module.App, settings *conf.ModuleSettings) {
+            self.BaseModule.OnInit(self, app, settings)
+            self.GetServer().RegisterGO("testProto", self.testProto)
+        }
+
+        //函数返回结构一定要用指针(*rpcpb.ResultInfo)否则mqant无法识别
+        func (self *MyModule)testProto(req *rpcpb.ResultInfo) (*rpcpb.ResultInfo,error) {
+        	log.Info("testProto %v",req.Error)
+        	r:=&rpcpb.ResultInfo{Error:*proto.String("hello Proto返回内容")}
+        	return r,nil
+        }
+
+3. 调用函数
+
+        protobean:=new(rpcpb.ResultInfo)
+        err:=mqrpc.Proto(protobean, func() (reply interface{}, errstr interface{}) {
+            return self.RpcInvoke("webapp","testProto",&rpcpb.ResultInfo{Error:*proto.String("hello 我是测试proto编码的")})
+        })
+
+        log.Info("RpcInvoke %v , err %v",protobean.Error,err)
+
+
+### 方式二 实现mqrpc.Marshaler接口(推荐)
 这种方式只能在v2.5以上版本使用
 
 #### 注意事项:
@@ -116,7 +156,7 @@
         })
         log.Info("RpcCall %v , err %v",r.id,err)
 
-### 方式二 通过注册全局序列化映射表实现
+### 方式三 通过注册全局序列化映射表实现
 
 这种方式只能 v1.3.0版本以上版本
 

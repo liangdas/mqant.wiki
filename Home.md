@@ -42,24 +42,5 @@ QQ交流群 :463735103
 2. [IM通信协议示例](https://github.com/liangdas/mqant/wiki/IM通信协议示例)
 
 # 版本日志
-### [v2.5.0新特性](https://github.com/liangdas/mqant/wiki/v2.5.0)
-### [v2.0.0新特性](https://github.com/liangdas/mqant/wiki/v2.0.0)
-### [v1.6.3新特性](https://github.com/liangdas/mqant/wiki/v1.6.3)
+### [v1.0.0新特性](https://github.com/liangdas/mqant/wiki/v1.0.0)
 
-### [v1.6.2新特性](https://github.com/liangdas/mqant/wiki/v1.6.2)
-
-### [v1.6.1新特性](https://github.com/liangdas/mqant/wiki/v1.6.1)
-
-### [v1.6.0新特性](https://github.com/liangdas/mqant/wiki/v1.6.0)
-
-### [v1.5.0新特性](https://github.com/liangdas/mqant/wiki/v1.5.0)
-
-### [v1.4.0新特性](https://github.com/liangdas/mqant/wiki/v1.4.0)
-### [v1.3.0新特性](https://github.com/liangdas/mqant/wiki/v1.3.0)
-### [v1.2.0新特性](https://github.com/liangdas/mqant/wiki/v1.2.0)
-### [v1.1.0新特性](https://github.com/liangdas/mqant/wiki/v1.1.0)
-
-		
-### v1.0.0
-
-	mqant第一个版本
