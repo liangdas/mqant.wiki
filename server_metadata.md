@@ -28,7 +28,7 @@ func (self *rpctest) OnInit(app module.App, settings *conf.ModuleSettings) {
 如果明确知道节点ID,那你可以这样直接找到它,虽然通常不这样用
 ```go
 err:=mqrpc.Marshal(rspbean,func() (reply interface{}, errstr interface{}) {
-    return self.RpcCall(
+    return self.Call(
         ctx,
         "rpctest@mynode001",     //要访问的moduleType
         "/test/marshal", //访问模块中handler路径
@@ -44,7 +44,7 @@ err:=mqrpc.Marshal(rspbean,func() (reply interface{}, errstr interface{}) {
 
 ```go
 rstr,err:=mqrpc.String(
-			self.RpcCall(
+			self.Call(
 				ctx,
 			"helloworld",	//要访问的moduleType
 			"/say/hi",			//访问模块中handler路径
@@ -100,7 +100,7 @@ _ := self.GetServer().ServiceRegister()
 ## 示例
 ```go
 rstr,err:=mqrpc.String(
-    self.RpcCall(
+    self.Call(
         ctx,
     "helloworld",	//要访问的moduleType
     "/say/hi",			//访问模块中handler路径

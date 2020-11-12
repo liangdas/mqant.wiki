@@ -53,6 +53,14 @@
 * 第八章 HTTP网关
     * [网关介绍](httpgate_introduce.md)
     * [网关自定义路由](custom_httpgate_routing.md)
+* 第九章 游戏房间模块
+    * [模块介绍](room_module_introduce.md)
+    * [模块组成](room_module_composition.md)
+    * [房间管理](room_management.md)
+    * [桌子开发](table_function_development.md)
+    * [BasePlayer](room_BasePlayer.md)
+    * [初始化设置说明](room_module_initialize_settings.md)
+    * [用户管理](room_send_message.md)
 * 后续
     * [后续计划](plan.md)
     

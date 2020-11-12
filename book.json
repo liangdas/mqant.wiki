@@ -1,4 +1,8 @@
 {
+  "title": "mqant 的文档库",
+  "author": "梁大帅 - liangds",
+  "description": "mqant 的文档库. 里面包含了mqant框架的教程",
+  "language": "zh-hans",
   "plugins": [
     "mermaid-gb3",
     "splitter",
@@ -6,8 +10,54 @@
     "expandable-chapters",
     "-lunr",
     "-search",
-    "search-pro"
+    "search-pro",
+    "pageview-count",
+    "donate",
+    "tbfed-pagefooter",
+    "baidu-tongji",
+    "anchor-navigation-ex",
+    "copy-code-button",
+    "mygitalk",
+    "flexible-alerts"
   ],
   "pluginsConfig": {
+    "donate": {
+      "button": "打赏",
+      "wechatText": "微信打赏",
+      "wechat": "http://docs.mqant.com/images/donation.png"
+    },
+    "tbfed-pagefooter": {
+      "copyright":"Copyright &copy 梁大帅 2020",
+      "modify_label": "该文件修订时间：",
+      "modify_format": "YYYY-MM-DD HH:mm:ss"
+    },
+    "baidu-tongji": {
+      "token": "7b647f4dc1639f0c64fc9ef2ec2adf03"
+    },
+    "anchor-navigation-ex": {
+      "showLevel": false
+    },
+    "mygitalk": {
+      "clientID": "d6839b4d64b01698553b",
+      "clientSecret": "817ac7a23bc5209cada63e090953119952d38927",
+      "repo": "mqant-chat",
+      "owner": "liangdas",
+      "admin": ["liangdas"],
+      "distractionFreeMode": false
+    },
+    "flexible-alerts": {
+      "note": {
+        "label": "Hinweis"
+      },
+      "tip": {
+        "label": "Tipp"
+      },
+      "warning": {
+        "label": "Warnung"
+      },
+      "danger": {
+        "label": "Achtung"
+      }
+    }
   }
 }

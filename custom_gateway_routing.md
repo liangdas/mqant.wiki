@@ -23,8 +23,8 @@ mqant gate网关的默认路由规则为
 
 ```go
 //注意这里一定要用 gate.Gate 而不是 module.BaseModule
-this.Route=uriRoute.NewUriRoute(this,
-    uriRoute.Selector(func(topic string, u *url.URL) (s module.ServerSession, err error) {
+this.Route=uriroute.NewURIRoute(this,
+    uriroute.Selector(func(topic string, u *url.URL) (s module.ServerSession, err error) {
         moduleType:=u.Scheme
         nodeId:=u.Hostname()
         //使用自己的
@@ -44,12 +44,12 @@ this.Route=uriRoute.NewUriRoute(this,
         }
         return this.GetRouteServer(moduleType)
     }),
-    uriRoute.DataParsing(func(topic string, u *url.URL, msg []byte) (bean interface{}, err error) {
+    uriroute.DataParsing(func(topic string, u *url.URL, msg []byte) (bean interface{}, err error) {
         //根据topic解析msg为指定的结构体
         //结构体必须满足RPC的参数传递标准
         return
     }),
-    uriRoute.CallTimeOut(3*time.Second),
+    uriroute.CallTimeOut(3*time.Second),
 )
 ```
 

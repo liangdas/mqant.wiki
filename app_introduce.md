@@ -18,14 +18,6 @@ _ = app.OnConfigurationLoaded(func(app module.App) {
 }
 ```
 
-## 配置解析完成
-
-```go
-_ = app.OnConfigurationLoaded(func(app module.App) {
-	
-})
-```
-
 ## 应用启动完成
 >包括模块启动完成
 

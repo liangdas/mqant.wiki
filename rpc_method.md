@@ -4,7 +4,7 @@ mqant 每一类模块可以部署到多台服务器中,因此需要一个nodeId�
 在框架加入服务注册和发现功能后，nodeId通过服务发现模块在服务启动时自动生成,无法提前编码指定。
 
 # RPC调用方法介绍
-## 1. 通过RpcCall函数调度（推荐）
+## 1. 通过Call函数调度（推荐）
 ```go
 /*
 通用RPC调度函数
@@ -14,7 +14,7 @@ _func		string						需要调度的服务方法
 param 		mqrpc.ParamOption			方法传参
 opts ...selector.SelectOption			服务发现模块过滤，可以用来选择调用哪个服务节点
  */
-RpcCall(ctx context.Context, moduleType, _func string, param mqrpc.ParamOption, opts ...selector.SelectOption) (interface{}, string)
+Call(ctx context.Context, moduleType, _func string, param mqrpc.ParamOption, opts ...selector.SelectOption) (interface{}, string)
 ``` 
 
 ### 特点
@@ -26,7 +26,7 @@ RpcCall(ctx context.Context, moduleType, _func string, param mqrpc.ParamOption, 
 ```go
 ctx, _ := context.WithTimeout(context.TODO(), time.Second*3) //3s后超时
 rstr,err:=mqrpc.String(
-    self.RpcCall(
+    self.Call(
         ctx,
     "helloworld",	//要访问的moduleType
     "/say/hi",			//访问模块中handler路径
@@ -43,7 +43,7 @@ rstr,err:=mqrpc.String(
 ```go
 ctx, _ := context.WithTimeout(context.TODO(), time.Second*3)
 rstr,err:=mqrpc.String(
-    self.RpcCall(
+    self.Call(
         ctx,
     "helloworld",	//要访问的moduleType
     "/say/hi",			//访问模块中handler路径
@@ -88,7 +88,7 @@ rstr,err:=mqrpc.String(
     
 ## 2. 通过RpcInvoke函数调度
 ```go
-module.RpcInvoke(moduleType string, _func string, params ...interface{})
+module.Invoke(moduleType string, _func string, params ...interface{})
 ```
 ### 特点
 + 不支持设置调用超时时间(只能通过配置文件设置全局RPC超时时间)
@@ -96,12 +96,12 @@ module.RpcInvoke(moduleType string, _func string, params ...interface{})
 + 支持moduleType过滤
 
 
-## 3. 通过RpcInvokeNR函数调度
+## 3. 通过InvokeNR函数调度
 ```go
-module.RpcInvokeNR(moduleType string, _func string, params ...interface{})
+module.InvokeNR(moduleType string, _func string, params ...interface{})
 ```
 ### 特点
-+ 包涵RpcInvoke所有特点
++ 包涵Invoke所有特点
 + 本函数无需等待返回结果(不会阻塞),仅投递RPC消息  
 
 ## 4. 指定节点调用

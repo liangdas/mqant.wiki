@@ -94,11 +94,11 @@ http.HandleFunc("/test/marshal", func(w http.ResponseWriter, r *http.Request) {
 		ctx, _ := context.WithTimeout(context.TODO(), time.Second*3)
 		rspbean := new(rpctest.Rsp)
 		err:=mqrpc.Marshal(rspbean,func() (reply interface{}, errstr interface{}) {
-			return self.RpcCall(
+			return self.Call(
 				ctx,
 				"rpctest",     //要访问的moduleType
 				"/test/marshal", //访问模块中handler路径
-				mqrpc.Param(&rpctest.Req{Id: "hello 我是RpcInvoke"}),
+				mqrpc.Param(&rpctest.Req{Id: r.Form.Get("mid")}),
 			)
 		})
 		log.Info("RpcCall %v , err %v",rspbean,err)

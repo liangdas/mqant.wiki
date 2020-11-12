@@ -136,8 +136,8 @@ func (self *HellWorld) Run(closeSig chan bool) {
 }
 
 func (self *HellWorld) OnDestroy() {
-	//一定别忘了关闭RPC
-	//_ = self.GetServer().OnDestroy()
+	//一定别忘了继承
+	//self.BaseModule.OnDestroy()
 	log.Info("%v模块已回收...",self.GetType())
 }
 
@@ -203,7 +203,7 @@ func (self *Web)startHttpServer() *http.Server {
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		_ = r.ParseForm()
 		rstr,err:=mqrpc.String(
-			self.RpcCall(
+			self.Call(
 			context.Background(),
 			"helloworld",
 			"/say/hi",
@@ -237,8 +237,8 @@ func (self *Web) Run(closeSig chan bool) {
 }
 
 func (self *Web) OnDestroy() {
-	//一定别忘了关闭RPC
-	_ = self.GetServer().OnDestroy()
+	//一定别忘了继承
+    self.BaseModule.OnDestroy()
 }
 ```
 
@@ -253,7 +253,7 @@ func (self *Web) OnDestroy() {
 http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		_ = r.ParseForm()
 		rstr,err:=mqrpc.String(
-			self.RpcCall(
+			self.Call(
 			context.Background(),
 			"helloworld",   
 			"/say/hi",

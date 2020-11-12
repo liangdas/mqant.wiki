@@ -6,10 +6,13 @@
 ## 进阶篇（第6章~第8章）
 包括mqant中的RPC高级用法、长连接网关、HTTP网关等。通过本章内容，读者可以对mqant整体构建及原理有一个深入的认识。
 
+## 实战篇（第9章~以后）
+按业务场景讲解一些实战案例，通用库等
+
 ## 示例源码
 教程中所使用的示例源码都已上传github
 [mqant-example](https://github.com/liangdas/mqant-example)
 
 ## mqant版本
 
-^v1.3.1
+^v1.3.94

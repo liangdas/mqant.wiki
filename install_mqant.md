@@ -6,7 +6,7 @@
     
     go 1.13
     
-    require github.com/liangdas/mqant v1.3.1
+    require github.com/liangdas/mqant v1.3.4
     
 
 ## 代码组织结构
@@ -14,7 +14,7 @@
         工程目录
             |-bin
                 |-conf
-                    |-server.conf
+                    |-server.json
             |-main.go
 
 ## 入口
@@ -45,7 +45,7 @@ panic: config path error open xxx/bin/conf/server.json: no such file or director
 ## 配置
 > 先按目录创建一个配置文件模板，后续教程会单独章节介绍配置文件的格式和用法
     
-    server.conf
+    server.json
     
     {
     	"Module":{

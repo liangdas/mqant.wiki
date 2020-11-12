@@ -1,6 +1,6 @@
 # RPC数据类型
 ## RPC可传参数据类型
-> 1-7为基础数据类型,可直接使用。8、9为自定义结构体,需要单独定义（章节后续会单独讲解）
+> 1-9为基础数据类型,可直接使用。10、11为自定义结构体,需要单独定义（章节后续会单独讲解）
 
 1. bool
 2. int32
@@ -16,7 +16,7 @@
 		
 
 >注意调用参数不能为nil 如:
->result,err:=module.RpcInvoke(“user”,"login","mqant",nil) 会出现异常无法调用
+>result,err:=module.Invoke(“user”,"login","mqant",nil) 会出现异常无法调用
 
 ## 返回值可使用的参数类型
 > hander的返回值固定为两个，其中result表示正常业务返回值，err表示异常业务返回值
@@ -48,7 +48,7 @@ func (self *HellWorld)say(name string) (result string,err error) {
 
 ```go
 result,err:=mqrpc.String(
-			self.RpcCall(
+			self.Call(
 				ctx,
 			"helloworld",	//要访问的moduleType
 			"/say/hi",			//访问模块中handler路径
