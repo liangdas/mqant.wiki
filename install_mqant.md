@@ -6,7 +6,7 @@
     
     go 1.13
     
-    require github.com/liangdas/mqant v1.3.4
+    require github.com/liangdas/mqant v1.4.5
     
 
 ## 代码组织结构
