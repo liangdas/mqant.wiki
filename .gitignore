@@ -28,3 +28,5 @@ _testmain.go
 *.prof
 
 node_modules
+.history
+.DS_Store
