@@ -62,6 +62,8 @@
     * [BasePlayer](room_BasePlayer.md)
     * [初始化设置说明](room_module_initialize_settings.md)
     * [用户管理](room_send_message.md)
+* 第10章 工具的使用
+    * [protoc-gen-mqnat](protoc-gen-mqant.md)
 * 后续
     * [后续计划](plan.md)
     
